@@ -5,6 +5,13 @@
       "item": "shape-shifter-curse:charm_of_reverse_thermometer"
     }
   ],
+  "transfer_nbt": {
+    "index": 0,
+    "transfer_all_nbt": false,
+    "transfer_nbt_keys": [
+      "Enchantments"
+    ]
+  },
   "result": {
     "item": "shape-shifter-curse:charm_of_reverse_thermometer_plus",
     "count": 1

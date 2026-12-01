@@ -8,6 +8,13 @@
       "item": "minecraft:end_crystal"
     }
   ],
+  "transfer_nbt": {
+    "index": 0,
+    "transfer_all_nbt": false,
+    "transfer_nbt_keys": [
+      "Enchantments"
+    ]
+  },
   "result": {
     "item": "shape-shifter-curse:bottled_snowfall_plus",
     "count": 1

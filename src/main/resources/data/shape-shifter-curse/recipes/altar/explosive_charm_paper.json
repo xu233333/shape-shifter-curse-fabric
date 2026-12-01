@@ -8,6 +8,13 @@
       "item": "minecraft:soul_sand"
     }
   ],
+  "transfer_nbt": {
+    "index": 0,
+    "transfer_all_nbt": false,
+    "transfer_nbt_keys": [
+      "Enchantments"
+    ]
+  },
   "result": {
     "item": "shape-shifter-curse:explosive_charm_paper",
     "count": 1

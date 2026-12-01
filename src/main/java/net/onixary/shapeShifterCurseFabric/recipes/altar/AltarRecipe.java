@@ -4,6 +4,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeType;
 import net.onixary.shapeShifterCurseFabric.recipes.RecipeUtils;
@@ -14,9 +17,38 @@ import java.util.ArrayList;
 
 // 这个AI写的什么玩意啊 和那个EyeScale一样 给我看的血压飙升 之后得重构(不用之后了 现在就得重构)
 public abstract class AltarRecipe implements Recipe<SidedInventory> {
+    public static final TransferNbtSetting NO_TRANSFER_NBT = new TransferNbtSetting(-1, false, null);
+
     @Override
     public RecipeType<?> getType() {
         return RecipeUtils.ALTAR_RECIPE;
+    }
+
+    public record TransferNbtSetting(int index, boolean transferAllNbt, List<String> transferNbtKeys) { }
+
+    public static void transferNbt(ItemStack source, ItemStack result, boolean transferAllNbt, @Nullable List<String> transferNbtKeys) {
+        NbtCompound srcNbt = source.getNbt();
+        if (srcNbt == null || srcNbt.isEmpty()) {
+            return;
+        }
+        NbtCompound dstNbt = result.getOrCreateNbt();
+
+        if (transferAllNbt) {
+            dstNbt.copyFrom(srcNbt);
+        } else {
+            if (transferNbtKeys == null) {
+                return;
+            }
+            for (String key : transferNbtKeys) {
+                NbtElement element = srcNbt.get(key);
+                if (element != null) {
+                    dstNbt.put(key, element.copy());
+                }
+            }
+        }
+        if (!dstNbt.isEmpty()) {
+            result.setNbt(dstNbt);
+        }
     }
 
     public abstract int recipeTime();
