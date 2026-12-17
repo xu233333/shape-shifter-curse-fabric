@@ -2,9 +2,10 @@ package net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateControl
 
 import com.google.gson.JsonObject;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.player_animation.AnimationHolder;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.*;
-import net.onixary.shapeShifterCurseFabric.util.util.DataDumper;
+// import net.onixary.shapeShifterCurseFabric.util.util.DataDumper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,6 +22,11 @@ public class OneAnimController extends AbstractAnimStateControllerDP {
     public OneAnimController(@Nullable AnimUtils.AnimationHolderData animationHolderData) {
         super();
         this.animationHolderData = AnimUtils.ensureAnimHolderDataNotNull(animationHolderData);
+    }
+
+    // 查询配置不需要在服务端加载 PlayerAnimationRegistry。
+    public @Nullable Identifier getAnimationID() {
+        return animationHolderData.AnimID;
     }
 
     @Override
@@ -42,6 +48,7 @@ public class OneAnimController extends AbstractAnimStateControllerDP {
 
     @Override
     public @NotNull List<AnimationHolder> getAllAnimations() {
-        return DataDumper.buildList(animationHolder);
+        // return DataDumper.buildList(animationHolder);
+        return null;
     }
 }

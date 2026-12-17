@@ -46,6 +46,7 @@ import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.RegTransfor
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.TransformativeEntitySpawning;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.axolotl.TransformativeAxolotlEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.bat.TransformativeBatEntity;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.ocelot.TransformativeOcelotEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.spider.TransformativeSpiderEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.wolf.TransformativeWolfEntity;
@@ -57,7 +58,6 @@ import net.onixary.shapeShifterCurseFabric.mana.ManaUtils;
 import net.onixary.shapeShifterCurseFabric.minion.MinionRegister;
 import net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S;
 import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2CServer;
-import net.onixary.shapeShifterCurseFabric.player_animation.form_animation.AnimationTransform;
 import net.onixary.shapeShifterCurseFabric.player_form.FormDataPackReloadListener;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
@@ -78,7 +78,6 @@ import net.onixary.shapeShifterCurseFabric.status_effects.attachment.EffectManag
 import net.onixary.shapeShifterCurseFabric.util.*;
 import net.onixary.shapeShifterCurseFabric.util.Accessory.AccessoryUtils;
 import net.onixary.shapeShifterCurseFabric.util.Accessory.DefaultAccessory;
-import net.onixary.shapeShifterCurseFabric.util.Verify.AuthServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -170,6 +169,14 @@ public class ShapeShifterCurseFabric implements ModInitializer {
                     .build()
     );
 
+    public static final EntityType<TransformativeDeerEntity> T_DEER = Registry.register(
+            Registries.ENTITY_TYPE,
+            new Identifier(ShapeShifterCurseFabric.MOD_ID, "t_deer"),
+            FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, TransformativeDeerEntity::new)
+                    .dimensions(EntityDimensions.fixed(0.7f, 1.4f))
+                    .build()
+    );
+
 
     private int save_timer = 0;
 
@@ -178,20 +185,6 @@ public class ShapeShifterCurseFabric implements ModInitializer {
         return new Identifier(MOD_ID, path);
     }
 
-
-    /**
-     * 注册动画系统
-     * 这个方法需要在服务端也执行，以确保变换动画能够正确同步
-     */
-    private static void registerAnimations() {
-        try {
-            // 注册变换动画
-            AnimationTransform.registerAnims();
-            LOGGER.info("Transform animations registered successfully");
-        } catch (Exception e) {
-            LOGGER.warn("Failed to register transform animations: " + e.getMessage());
-        }
-    }
 
     @Override
     public void onInitialize() {
@@ -208,8 +201,6 @@ public class ShapeShifterCurseFabric implements ModInitializer {
         BatAttachEventHandler.register();
         RegCustomEntity.init();
         RegCustomSound.init();
-        // 注册动画（需要在服务端也执行以支持变换动画的同步）
-        registerAnimations();
 
         AdditionalEntityConditions.register();
         AdditionalItemCondition.register();
@@ -247,14 +238,13 @@ public class ShapeShifterCurseFabric implements ModInitializer {
 
         ManaRegistries.register();
         DefaultAccessory.init();
-        AuthServer.init();
         RegMenuType.init();
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             // 获取主世界作为默认世界
             ServerWorld overworld = server.getOverworld();
             // 更新Patron状态
-            PatronUtils.OnServerLoad(server);
+            // PatronUtils.OnServerLoad(server);
             TransformManager.onServerInit();
             InstinctUtils.onServerInit();
             AccessoryUtils.onStartServer();
@@ -273,7 +263,7 @@ public class ShapeShifterCurseFabric implements ModInitializer {
                 FormUtils._loadForm(player, newForm, true);
             }
         }));
-        initLocalDataStorage();
+        // initLocalDataStorage();
 
         // Reg origins content
 
@@ -367,19 +357,19 @@ public class ShapeShifterCurseFabric implements ModInitializer {
         LOGGER.info("Shape Shifter Curse loaded, Channel: {}, Channel Version: {}, IsConnectorVersion: {}", SSCCustomDataReader.Channel, SSCCustomDataReader.ChannelVersion, IS_CONNECTOR_VERSION);
     }
 
-    private void initLocalDataStorage() {
-        if (!PatronUtils.EnablePatronFeature) {
-            return;
-        }
-        File dataFolder = MOD_LOCAL_DATA_STORAGE.toFile();
-        if (!dataFolder.isDirectory()) {
-            try {
-                Files.createDirectories(dataFolder.toPath());
-            } catch (IOException e) {
-                LOGGER.error("Failed to create local data storage folder", e);
-            }
-        }
-    }
+    // private void initLocalDataStorage() {
+    //     if (!PatronUtils.EnablePatronFeature) {
+    //         return;
+    //     }
+    //     File dataFolder = MOD_LOCAL_DATA_STORAGE.toFile();
+    //     if (!dataFolder.isDirectory()) {
+    //         try {
+    //             Files.createDirectories(dataFolder.toPath());
+    //         } catch (IOException e) {
+    //             LOGGER.error("Failed to create local data storage folder", e);
+    //         }
+    //     }
+    // }
 
     private void onPlayerEndSleeping(LivingEntity entity) {
         if (entity instanceof ServerPlayerEntity player) {

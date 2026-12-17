@@ -19,9 +19,12 @@ public class AdditionalPowers {
     public static final PowerType<?> HOSTILE_IRON_GOLEM = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("hostile_iron_golem"));
     public static final PowerType<?> CAT_FRIENDLY = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("cat_friendly"));
     public static final PowerType<?> TOGGLE_CLIP_AT_LEDGE = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("toggle_clip_at_ledge"));
+    public static final PowerType<?> NO_CLIMB = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("no_climb"));
+
 
     public static void register() {
         register(ImmuneFreezePower.createFactory());
+        register(NoSaddleRidingPower.createFactory());
         register(FrostDivePower.createFactory());
         register(AirJumpPower.createFactory());
         register(ActionOnShieldBlockPower.createFactory());
@@ -63,6 +66,7 @@ public class AdditionalPowers {
         register(ModifyStepHeightPower.createFactory());
         register(KeepSneakingPower.createFactory());
         register(DelayAttributePower.createFactory());
+        register(DelayedNightVisionPower.createFactory());
         register(AlwaysSprintSwimmingPower.createFactory());
         register(ActionOnSplashPotionTakeEffect.createFactory());
         register(ConditionScalePower.createFactory());
@@ -93,6 +97,7 @@ public class AdditionalPowers {
         register(ItemStorePower.createFactory());
         register(ModifyFallDamagePower.createFactory());
         register(VirtualShieldPower.createFactory());
+        VirtualShieldPower.registerInteractionChecks();
         register(RenderTrinketsSlotPower.createFactory());
         register(DisablePlayerRotationPower.createFactory());
         register(HideTPHeldItemPower.createFactory());
@@ -107,6 +112,11 @@ public class AdditionalPowers {
         register(CocoonLootChancePower.createFactory());
         register(SurfaceGrapplePower.createFactory());
         register(WaterExplosionSkillPower.createFactory());
+        register(SelfTargetScanPower.createFactory());
+        register(HostilePolarBearPower.createFactory());
+        register(HostileWolfPower.createFactory());
+        register(ProjectileDivergenceModifyPower.createFactory());
+        register(TimerPower.createFactory());
     }
 
     public static PowerFactory<?> register(PowerFactory<?> powerFactory) {

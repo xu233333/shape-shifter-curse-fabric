@@ -77,9 +77,6 @@
     "mob.ScareCreeperMixin",
     "mob.CatEntityMixin",
     "mob.OcelotEntityMixin",
-    "SU_ServerCommandSourceMixin",
-    "SU_ServerPlayerEntityMixin",
-    "SU_MinecraftServerMixin",
     "RecipeManagerMixin",
     "ServerPlayNetworkHandlerMixin",
     "WitherIntervalMixin",
@@ -87,7 +84,10 @@
     "integration.JEI_Utils_Implement",
     "accessory.AccessoriesImpl",
     "accessory.AccessoriesEventImpl",
-    "accessory.AccessoriesUtilsImpl"
+    "accessory.AccessoriesUtilsImpl",
+    "mob.PolarBearEntityMixin",
+    "mob.WolfEntityMixin",
+    "ProjectileEntityMixin"
   ],
   "client": [
     "AdjustItemHoldFeatureRendererMixin",
@@ -126,11 +126,10 @@
     "render.AbstractClientPlayerEntityMixin",
     "extra_logic.MorphScaleRenderRegisterA",
     "extra_logic.MorphScaleRenderRegisterB",
-    "SU_ClientCommandSourceMixin",
-    "SU_ClientPlayerEntityMixin",
     "PlayerListHudMixin",
     "integration.CarryOnIntegrationMixin",
-    "MouseMixin"
+    "MouseMixin",
+    "render.ShoulderParrotFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

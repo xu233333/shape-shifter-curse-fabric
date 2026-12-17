@@ -24,7 +24,6 @@ import net.onixary.shapeShifterCurseFabric.items.trinkets.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
 import static net.minecraft.item.Items.register;
 import static net.onixary.shapeShifterCurseFabric.blocks.RegCustomBlock.*;
@@ -70,6 +69,9 @@ public class RegCustomItem {
     public static final Item AMULET_BRACELET = register("amulet_bracelet", new AmuletBraceletTrinket(new AmuletBraceletTrinket.Settings()));
     public static final Item ATTACH_HOOK = register("attach_hook", new AttachHookTrinket(new AttachHookTrinket.Settings()));
     public static final Item CHARM_OF_HOLLOW_FANG = register("charm_of_hollow_fang", new CharmOfHollowFangTrinket(new CharmOfHollowFangTrinket.Settings()));
+    public static final Item FRAGRANT_KNOT = register("fragrant_knot", new FormTrinket(new Item.Settings()));
+    public static final Item GLOW_ANTLER_PENDANT = register("glow_antler_pendant", new FormTrinket(new Item.Settings()));
+    public static final Item THORN_ANTLER_RING = register("thorn_antler_ring", new FormTrinket(new Item.Settings()));
     public static final Item CHARM_OF_NIGHT_CRYSTAL = register("charm_of_night_crystal", new CharmOfNightCrystalTrinket(new CharmOfNightCrystalTrinket.Settings()));
     public static final Item CHARM_OF_REVERSE_THERMOMETER = register("charm_of_reverse_thermometer", new CharmOfReverseThermometerTrinket(new CharmOfReverseThermometerTrinket.Settings()));
     public static final Item COLLAR_OF_TENSION = register("collar_of_tension", new CollarOfTensionTrinket(new CollarOfTensionTrinket.Settings()));
@@ -108,7 +110,7 @@ public class RegCustomItem {
     // 减少非蜘蛛玩家食用的中毒量，做到实在没东西吃的时候也能硬着头皮吃的感觉
     public static final Item SPIDER_FLUID_COCOON = register("spider_fluid_cocoon", new SpiderFluidCocoon(new SpiderFluidCocoon.Settings()));
 
-    public static final Item PATRON_FORM_ITEM = register("patron_form_item", new PatronFormItem(new Item.Settings()));
+    // public static final Item PATRON_FORM_ITEM = register("patron_form_item", new PatronFormItem(new Item.Settings()));
     public static final Item SELECT_FORM_ITEM = register("select_form_item", new SelectFormItem(new Item.Settings()));
 
     public static final Item CUSTOM_TRINKET = register("custom_trinket", new CustomTrinket(new CustomTrinket.Settings()));
@@ -177,6 +179,9 @@ public class RegCustomItem {
                 entries.add(ATTACH_HOOK);
                 entries.add(BOTTLED_SNOWFALL);
                 entries.add(CHARM_OF_HOLLOW_FANG);
+                entries.add(FRAGRANT_KNOT);
+                entries.add(GLOW_ANTLER_PENDANT);
+                entries.add(THORN_ANTLER_RING);
                 entries.add(CHARM_OF_NIGHT_CRYSTAL);
                 entries.add(CHARM_OF_REVERSE_THERMOMETER);
                 entries.add(COLLAR_OF_TENSION);
@@ -239,14 +244,15 @@ public class RegCustomItem {
                         RegCustomPotions.SNOW_FOX_FORM_POTION,
                         RegCustomPotions.ANUBIS_WOLF_FORM_POTION,
                         RegCustomPotions.SPIDER_FORM_POTION,
+                        RegCustomPotions.SIKA_DEER_FORM_POTION,
                         RegCustomPotions.ALLEY_FORM_POTION,
                         RegCustomPotions.FERAL_CAT_FORM_POTION,
                         RegCustomPotions.CUSTOM_STATUE_FORM_POTION,
                         RegCustomPotions.FEED_POTION
                 ));
-                if (PatronUtils.EnablePatronFeature) {
-                    entries.add(PATRON_FORM_ITEM);
-                }
+                // if (PatronUtils.EnablePatronFeature) {
+                //     entries.add(PATRON_FORM_ITEM);
+                // }
             })
             .build();
 
