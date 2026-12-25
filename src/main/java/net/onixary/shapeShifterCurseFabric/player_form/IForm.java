@@ -219,4 +219,10 @@ public interface IForm {
             return isTo ? DEFAULT_TRANSFORM_ANIM_NORMAL_OUT : DEFAULT_TRANSFORM_ANIM_NORMAL_IN;
         }
     }
+
+    // 改函数会炸 但加函数肯定不会炸
+    default Identifier getModifyLayers(PlayerEntity player) {
+        Identifier formID = this.getFormID();
+        return Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+    }
 }

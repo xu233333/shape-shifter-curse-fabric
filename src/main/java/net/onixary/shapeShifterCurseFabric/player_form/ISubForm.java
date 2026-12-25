@@ -58,4 +58,18 @@ public interface ISubForm extends IForm {
             RegPlayerForms.registerSubForm(masterForm, this);
         }
     }
+
+    @Override
+    default Identifier getModifyLayers(PlayerEntity player) {
+        IForm masterForm = this.getMasterForm();
+        if (masterForm != null) {
+            return masterForm.getModifyLayers(player);
+        }
+        throw new RuntimeException("Master form is null");
+    }
+
+    default Identifier getSubFormModifyLayers(PlayerEntity player) {
+        Identifier formID = this.getFormID();
+        return Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+    }
 }
