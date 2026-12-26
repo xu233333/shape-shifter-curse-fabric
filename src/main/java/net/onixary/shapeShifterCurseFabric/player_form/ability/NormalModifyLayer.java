@@ -4,22 +4,44 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
+import net.onixary.shapeShifterCurseFabric.util.util.PriorityLoadableData;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 
-public class NormalModifyLayer implements IModifyLayer {
+public class NormalModifyLayer implements IModifyLayer, PriorityLoadableData<NormalModifyLayer> {
     protected Identifier id = null;
-    protected final HashMap<Identifier, Integer> powerMap = new HashMap<>();
     protected int priority = Integer.MIN_VALUE;
     protected boolean override = true;
 
-    private NormalModifyLayer() {
-        this(null);
-    };
+    public Identifier getID() { return id; }
 
-    public NormalModifyLayer(@NotNull Identifier id) {
-        this.id = id;
+    public int getPriority() { return priority; }
+
+    public boolean isOverride() { return override; }
+
+    public void setID(Identifier id) { this.id = id; }
+
+    public void setPriority(int priority, boolean setDefault) throws JsonParseException {
+        if (setDefault) this.priority = 0;
+        else this.priority = priority;
+    }
+
+    public void setOverride(boolean override, boolean setDefault) throws JsonParseException {
+        if (setDefault) this.override = true;
+        else this.override = override;
+    }
+
+    // 上面之后写差不多的可以直接CV 下面的复制后得改
+
+    protected final HashMap<Identifier, Integer> powerMap = new HashMap<>();
+
+    @Override
+    public NormalModifyLayer createBase(@Nullable Identifier id) {
+        NormalModifyLayer layer = new NormalModifyLayer();
+        layer.id = id;
+        return layer;
     }
 
     @Override
@@ -41,21 +63,12 @@ public class NormalModifyLayer implements IModifyLayer {
     }
      */
 
-    public void loadFormJson(@NotNull Identifier idFromLoader, @NotNull JsonObject json) throws JsonParseException {
+    public void loadData(@NotNull JsonObject json) throws JsonParseException {
         if (!json.has("data")) throw new JsonParseException("data is not found");
         powerMap.clear();  // 其实理论上不用写这个
         for (String id : json.get("data").getAsJsonObject().keySet()) {
             powerMap.put(new Identifier(id), json.get("data").getAsJsonObject().get(id).getAsInt());
         }
-        priority = json.has("priority") ? json.get("priority").getAsInt() : 0;
-        override = json.has("override") ? json.get("override").getAsBoolean() : true;
-        id = json.has("id") ? new Identifier(json.get("id").getAsString()) : idFromLoader;
-    }
-
-    public static NormalModifyLayer loadFormJson_STATIC(@NotNull Identifier idFromLoader, JsonObject json) throws JsonParseException {
-        NormalModifyLayer layer = new NormalModifyLayer();
-        layer.loadFormJson(idFromLoader, json);
-        return layer;
     }
 
     public void applyNonOverride(NormalModifyLayer other) {
