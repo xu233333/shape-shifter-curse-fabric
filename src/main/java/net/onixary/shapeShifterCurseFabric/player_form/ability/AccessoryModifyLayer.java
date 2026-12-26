@@ -1,10 +1,16 @@
 package net.onixary.shapeShifterCurseFabric.player_form.ability;
 
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
+import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
+import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
+
+import java.util.List;
 
 public class AccessoryModifyLayer implements IModifyLayer {
     public static final Identifier ID = ShapeShifterCurseFabric.identifier("accessory");
@@ -13,7 +19,16 @@ public class AccessoryModifyLayer implements IModifyLayer {
     @Override
     public void modify(PowerCalcContext context, PlayerEntity player) {
         IForm form = FormUtils.getPlayerForm(player);
-        // 和Perk一样 而且未设计完成(准备所有修改能力的都用这套系统 旧方案顺带重构了) 还是TODO
+        List<Pair<AccessoryItem.SlotData, ItemStack>> allAccessory = TrinketUtils.getAllAccessory(player);
+        for (Pair<AccessoryItem.SlotData, ItemStack> accessoryPair : allAccessory) {
+            AccessoryItem.SlotData slot = accessoryPair.getLeft();
+            ItemStack stack = accessoryPair.getRight();
+            if (stack.getItem() instanceof TrinketUtils.CustomPowerTrinketInterface cpti) {
+
+            } else {
+
+            }
+        }
     }
 
     public static void mountEvents() {
